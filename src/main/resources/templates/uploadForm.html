@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Upload</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        body { background-color: #0f0f23; color: #fff; }
+        .navbar { background: linear-gradient(45deg, #1a1a2e, #16213e); }
+        .footer { background: #0c0c1a; }
+        .hero-section { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 60px 0; margin-bottom: 50px; }
+        .upload-card { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="bi bi-controller"></i> GamerHub
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#upload">Upload</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/images/gallery}">Gallery</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/images/about}">About</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-4">Share Your Epic Moments</h1>
+            <p class="lead mb-0">Upload screenshots, Fun captures & gaming art with gamers worldwide</p>
+        </div>
+    </section>
+
+    <section id="upload" class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card upload-card p-4 shadow-lg">
+                    <h2 class="text-center mb-4 text-primary"> Upload Screenshot</h2>
+                    <form th:action="@{/images/upload}" method="post" enctype="multipart/form-data">
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Select Game Image</label>
+                            <input type="file" name="imageFile" class="form-control" accept="image/*" required>
+                            <div class="form-text">Supports JPG, PNG, GIF up to 10MB</div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-upload"></i> Upload & Share
+                            </button>
+                        </div>
+                    </form>
+                    <div class="mt-4 pt-3 border-top text-center">
+                        <a th:href="@{/images/gallery}" class="btn btn-outline-success btn-sm">
+                             View Gallery
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container-fluid py-5 bg-dark">
+        <div class="row">
+            <div class="col-lg-6 mx-auto text-center">
+                <h3 class="mb-4">Built for Gamers</h3>
+                <p>Share your Awesome gaming  screenshots, Beautiful moments, and gaming artwork with a community that gets it.</p>
+              
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>GamerHub © 2025</h6>
+                    <p>Made for gamers as an connecting platform</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light me-3">Privacy</a>
+                    <a href="#" class="text-light me-3">Terms</a>
+                    <a href="#" class="text-light">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</body>
+</html>
